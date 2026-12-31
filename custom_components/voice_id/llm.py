@@ -7,7 +7,7 @@ import probatio
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import llm
 
-from .const import DOMAIN
+from .const import DOMAIN, NEXT_SENTENCE
 from .conversation import enrollment_key
 from .data import VoiceIdData
 from .enrollment import EnrollmentError
@@ -50,7 +50,7 @@ class RememberVoiceTool(_VoiceTool):
     description = (
         "Register the voice of the person speaking now, only when they ask for it. "
         "Give their name if they are not recognised yet. While it answers "
-        "'collecting', ask for one more sentence and call it again when they reply."
+        "'collecting', follow its instruction and call it again when they reply."
     )
     parameters = probatio.Schema({probatio.Optional("name"): str})
 
@@ -87,10 +87,7 @@ class RememberVoiceTool(_VoiceTool):
             {
                 "status": "collecting",
                 "person": progress.name,
-                "instruction": (
-                    "Ask them to say one more full sentence, in their normal voice. "
-                    "Do not mention numbers or durations."
-                ),
+                "instruction": NEXT_SENTENCE,
             }
         )
 

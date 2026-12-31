@@ -24,6 +24,14 @@ DEFAULT_MARGIN: Final = 0.05
 DEFAULT_MIN_SPEECH: Final = 1.0
 DEFAULT_ENROLLMENT: Final = ENROLLMENT_GUESTS
 DEFAULT_ENROLL_SECONDS: Final = 8.0
+# People do not know what to say: the agent gives them something to answer. A reply
+# that ends with a question also keeps the satellite listening.
+NEXT_SENTENCE: Final = (
+    "Ask them one easy open question about everyday life, a new one each time, that "
+    "takes a whole sentence to answer. End your reply with that question and its "
+    "question mark. Do not mention numbers or durations. If they want to stop, do not "
+    "ask anything."
+)
 
 # How long recognition may delay a command after the transcript is ready.
 ENGINE_TIMEOUT: Final = 3.0

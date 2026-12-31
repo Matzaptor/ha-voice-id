@@ -1,5 +1,5 @@
 name: Voice ID engine
-version: "0.1.1"
+version: "0.1.2"
 slug: voice_id_engine
 description: Speaker embeddings for the Voice ID integration. Keeps no audio and no profiles.
 url: https://github.com/Matzaptor/ha-voice-id

@@ -128,6 +128,10 @@ class Reply:
         return [d["code"] for d in self._data("error")]
 
     @property
+    def continue_conversation(self) -> bool:
+        return self._data("intent-end")[0]["intent_output"]["continue_conversation"]
+
+    @property
     def conversation_id(self) -> str:
         return self._data("intent-end")[0]["intent_output"]["conversation_id"]
 

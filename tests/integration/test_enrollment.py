@@ -2,7 +2,11 @@
 
 import pytest
 
-from custom_components.voice_id.const import OPT_ENROLL_SECONDS, OPT_ENROLLMENT
+from custom_components.voice_id.const import (
+    NEXT_SENTENCE,
+    OPT_ENROLL_SECONDS,
+    OPT_ENROLLMENT,
+)
 from homeassistant.core import Context
 
 from .conftest import Home, setup_voice_id
@@ -58,10 +62,25 @@ async def test_guest_introduces_themselves(home: Home) -> None:
     assert home.profiles.has(carol.attributes["id"])
     notes = [turn["text"] for turn in home.agent.turns[1:]]
     assert "still registering the voice of Carol" in notes[0]
+    # People do not know what to say: the agent is told to ask them something.
+    assert results(home)[0]["instruction"] == NEXT_SENTENCE
+    assert NEXT_SENTENCE in notes[0]
     assert "is now registered" in notes[1]
     # The whole registration happens in one conversation, then they are known.
     assert len({turn["conversation_id"] for turn in home.agent.turns[:3]}) == 1
     assert "the person speaking is Carol" in home.agent.turns[3]["system"]
+
+
+async def test_a_question_keeps_the_satellite_listening(home: Home) -> None:
+    await home.person("Carol")
+    home.agent.calls = [(REMEMBER, {"name": "Carol"})]
+    home.agent.question = True
+
+    first = await home.say(GUEST, seconds=3)
+    second = await home.say(GUEST, seconds=3, conversation_id=first.conversation_id)
+
+    assert first.continue_conversation
+    assert second.continue_conversation
 
 
 async def test_another_voice_does_not_get_into_the_profile(home: Home) -> None:

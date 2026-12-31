@@ -49,7 +49,7 @@ Pick one:
 
   ```bash
   docker run -d --restart unless-stopped -p 8600:8600 \
-    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" ghcr.io/matzaptor/voice-id-engine:0.1.1
+    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" ghcr.io/matzaptor/voice-id-engine:0.1.2
   ```
 
   Note the key: the integration asks for it (`docker inspect` shows it again).
@@ -77,12 +77,14 @@ To go back, select your previous two entries.
 
 ## Registering voices
 
-Say to a satellite: *"I am Carol, remember my voice"*, then answer with a few full sentences.
+Say to a satellite: *"I am Carol, remember my voice"*, then answer the questions the agent asks:
+it asks one easy question after each sentence until it has heard enough, and the satellite keeps
+listening. There is nothing to prepare or read aloud.
 
 | Who | How |
 |---|---|
 | A person without an account | By introducing themselves, once the person exists |
-| Someone with an account | From their own app, or an administrator runs `voice_id.start_enrollment` next to a satellite |
+| Someone with an account | From their own app, or an administrator runs `voice_id.start_enrollment` and they say *"remember my voice"* to that satellite |
 
 A signed-in request (the app) counts as the person linked to that account, whatever the voice.
 An account with no person, such as one for a shared kiosk tablet, identifies nobody: give such

@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2]
+
+### Changed
+
+- While registering a voice the agent asks an easy question after each sentence, so nobody has to
+  think of what to say, and the satellite keeps listening without the wake word.
+
 ## [0.1.1]
 
 ### Fixed

@@ -1,6 +1,6 @@
 # What is tested
 
-State of release 0.1.1.
+State of release 0.1.2.
 
 ## Home Assistant versions
 

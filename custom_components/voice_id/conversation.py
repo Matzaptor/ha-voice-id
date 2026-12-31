@@ -18,7 +18,7 @@ from homeassistant.helpers import chat_session, intent
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.event import async_track_state_change_event
 
-from .const import CONF_AGENT, DEFAULT_MIN_SPEECH, OPT_MIN_SPEECH
+from .const import CONF_AGENT, DEFAULT_MIN_SPEECH, NEXT_SENTENCE, OPT_MIN_SPEECH
 from .data import VoiceIdConfigEntry, device_info
 from .enrollment import Progress
 from .persons import async_person_for_user, async_persons
@@ -75,7 +75,7 @@ def _progress_note(progress: Progress) -> str:
     return (
         f"(Voice ID note: still registering the voice of {progress.name}, "
         f"{progress.seconds} of {progress.needed} seconds collected.{detail} "
-        "Ask them to say one more full sentence.)"
+        f"{NEXT_SENTENCE})"
     )
 
 
