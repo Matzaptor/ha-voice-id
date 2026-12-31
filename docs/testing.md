@@ -31,6 +31,14 @@ weekly beta workflow is for.
   the speaker, does not pass one speaker's words to another, and does not name an unknown voice.
   A run costs about one cent.
 
+## Together with a memory integration
+
+Checked once by hand with [Memory Tree](https://github.com/Matzaptor/ha-memory-tree) 0.1.1, which
+reads [who is speaking](../README.md#for-other-integrations), on 2026.12.4 and 2027.1.0b0 with the
+real engine, recorded speech and a scripted agent: a speaker saves a private memory and finds it
+again; another speaker and an unknown voice neither find it nor see it in their prompt, and an
+unknown voice cannot write.
+
 ## Not tested
 
 - A real satellite and its microphone, in a real room: accuracy figures come from
