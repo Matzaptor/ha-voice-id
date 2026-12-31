@@ -1,0 +1,58 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Home Assistant must install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+pythonpath = [".", "voice_id_engine"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["custom_components/voice_id", "voice_id_engine/engine"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:", "if __name__ == .__main__.:"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+mypy_path = "voice_id_engine"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["pytest_homeassistant.*", "sherpa_onnx"]
+follow_untyped_imports = true
+ignore_missing_imports = true
+
+# Production code is fully strict; tests reach into Home Assistant's internals.
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+disable_error_code = ["arg-type", "attr-defined", "func-returns-value", "index", "method-assign", "no-any-return", "type-arg", "union-attr"]
+
+# Only installed where the end to end audio is prepared.
+[[tool.mypy.overrides]]
+module = ["soundfile"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["A", "ASYNC", "B", "BLE", "C4", "E", "F", "G", "I", "ICN", "LOG", "N", "PERF", "PIE", "PT", "RET", "RSE", "RUF", "S", "SIM", "T20", "TID", "UP", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["BLE001", "PERF401", "RUF012", "S101", "S105", "S106", "S311", "TID252"]
+"scripts/**" = ["S101", "S311", "T201", "S310", "S202"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components", "engine", "homeassistant", "pytest_homeassistant", "tests"]
+combine-as-imports = true
+split-on-trailing-comma = false

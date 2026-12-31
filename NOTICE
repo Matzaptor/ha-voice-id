@@ -1,0 +1,8 @@
+Voice ID
+Copyright 2026 Matzaptor
+
+Licensed under the Apache License, Version 2.0.
+
+The engine image downloads a speaker embedding model published by the
+sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx). The model and its
+training data keep their own licences: see docs/model.md.

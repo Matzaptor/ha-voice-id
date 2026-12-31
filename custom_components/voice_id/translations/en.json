@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Voice ID engine",
+        "description": "Address of the Voice ID engine. Outside your network use HTTPS: the audio of every command is sent there.",
+        "data": { "url": "Engine address", "api_key": "API key" }
+      },
+      "reconfigure": {
+        "title": "Voice ID engine",
+        "description": "Address of the Voice ID engine. Outside your network use HTTPS: the audio of every command is sent there.",
+        "data": { "url": "Engine address", "api_key": "API key" }
+      },
+      "assist": {
+        "title": "What to add voice recognition to",
+        "description": "Afterwards select the Voice ID entities in your voice assistant.",
+        "data": { "stt_entity": "Speech-to-text engine", "conversation_agent": "Conversation agent" }
+      },
+      "reauth_confirm": {
+        "title": "API key refused",
+        "data": { "api_key": "API key" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach a Voice ID engine at this address",
+      "invalid_auth": "The engine refused the API key",
+      "invalid_url": "Enter an address that starts with http:// or https://",
+      "own_entity": "Voice ID cannot wrap itself"
+    },
+    "abort": {
+      "reauth_successful": "The API key was updated",
+      "reconfigure_successful": "Voice ID was reconfigured",
+      "single_instance_allowed": "Voice ID is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "threshold": "Recognition threshold",
+          "margin": "Margin over the second best voice",
+          "min_speech": "Shortest speech to recognise (seconds)",
+          "enrollment": "Who can register their voice by talking",
+          "enrollment_seconds": "Speech needed to register a voice (seconds)"
+        },
+        "data_description": {
+          "threshold": "Higher means fewer mistakes and more \"unknown\".",
+          "enrollment": "Whatever you choose, a registered voice can only be changed by itself or by an administrator."
+        }
+      }
+    }
+  },
+  "selector": {
+    "enrollment": {
+      "options": {
+        "guests": "Guests (persons without an account)",
+        "everyone": "Anyone without a registered voice",
+        "off": "Nobody"
+      }
+    }
+  },
+  "entity": {
+    "conversation": { "agent": { "name": "Agent" } },
+    "stt": { "speech_to_text": { "name": "Speech-to-text" } },
+    "sensor": { "last_speaker": { "name": "Last speaker" } }
+  },
+  "services": {
+    "start_enrollment": {
+      "name": "Start voice registration",
+      "description": "Registers the voice of a person from what is said next to a satellite.",
+      "fields": {
+        "person": { "name": "Person", "description": "Whose voice it is." },
+        "satellite": { "name": "Satellite", "description": "Where they are going to speak." }
+      }
+    },
+    "delete_profile": {
+      "name": "Delete a voice",
+      "description": "Deletes the registered voice of a person.",
+      "fields": {
+        "person": { "name": "Person", "description": "Whose voice to delete." }
+      }
+    },
+    "list_profiles": {
+      "name": "List registered voices",
+      "description": "Returns who has a registered voice."
+    }
+  },
+  "exceptions": {
+    "not_loaded": { "message": "Voice ID is not set up" },
+    "unknown_person": { "message": "{entity_id} is not a person" },
+    "unknown_satellite": { "message": "The satellite has no device" }
+  },
+  "issues": {
+    "reenroll": {
+      "title": "Voices must be registered again",
+      "description": "The engine now uses another recognition model. {count} registered voices were made with the previous one and are ignored until registered again."
+    }
+  }
+}

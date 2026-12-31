@@ -1,0 +1,9 @@
+# Tested version of Home Assistant, never older than the minimum in hacs.json.
+pytest-homeassistant[bluetooth]==2026.12.4
+pytest-cov==7.1.0
+mypy==2.5.0
+ruff==0.17.8
+# The engine, without the model runtime: the tests replace it.
+numpy
+# Home Assistant's own requirements for the components under test are installed
+# at the versions of the tested release: see scripts/install_ha_requirements.sh.

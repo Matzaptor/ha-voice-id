@@ -1,0 +1,15 @@
+{
+  "domain": "voice_id",
+  "name": "Voice ID",
+  "after_dependencies": ["assist_satellite", "person"],
+  "codeowners": ["@Matzaptor"],
+  "config_flow": true,
+  "dependencies": ["conversation", "stt"],
+  "documentation": "https://github.com/Matzaptor/ha-voice-id",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Matzaptor/ha-voice-id/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

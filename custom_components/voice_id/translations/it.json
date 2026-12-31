@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Motore di Voice ID",
+        "description": "Indirizzo del motore di Voice ID. Fuori dalla tua rete usa HTTPS: l'audio di ogni comando viene inviato lì.",
+        "data": { "url": "Indirizzo del motore", "api_key": "Chiave API" }
+      },
+      "reconfigure": {
+        "title": "Motore di Voice ID",
+        "description": "Indirizzo del motore di Voice ID. Fuori dalla tua rete usa HTTPS: l'audio di ogni comando viene inviato lì.",
+        "data": { "url": "Indirizzo del motore", "api_key": "Chiave API" }
+      },
+      "assist": {
+        "title": "A cosa aggiungere il riconoscimento vocale",
+        "description": "Dopo, seleziona le entità Voice ID nel tuo assistente vocale.",
+        "data": { "stt_entity": "Motore di riconoscimento del parlato", "conversation_agent": "Agente di conversazione" }
+      },
+      "reauth_confirm": {
+        "title": "Chiave API rifiutata",
+        "data": { "api_key": "Chiave API" }
+      }
+    },
+    "error": {
+      "cannot_connect": "A questo indirizzo non risponde un motore di Voice ID",
+      "invalid_auth": "Il motore ha rifiutato la chiave API",
+      "invalid_url": "Inserisci un indirizzo che inizia con http:// o https://",
+      "own_entity": "Voice ID non può avvolgere se stesso"
+    },
+    "abort": {
+      "reauth_successful": "Chiave API aggiornata",
+      "reconfigure_successful": "Voice ID riconfigurato",
+      "single_instance_allowed": "Voice ID è già configurato"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "threshold": "Soglia di riconoscimento",
+          "margin": "Distacco dalla seconda voce più simile",
+          "min_speech": "Parlato minimo per riconoscere (secondi)",
+          "enrollment": "Chi può registrare la propria voce parlando",
+          "enrollment_seconds": "Parlato necessario per registrare una voce (secondi)"
+        },
+        "data_description": {
+          "threshold": "Più è alta, meno errori e più \"sconosciuto\".",
+          "enrollment": "In ogni caso, una voce registrata può essere cambiata solo da quella stessa voce o da un amministratore."
+        }
+      }
+    }
+  },
+  "selector": {
+    "enrollment": {
+      "options": {
+        "guests": "Ospiti (persone senza account)",
+        "everyone": "Chiunque non abbia già una voce registrata",
+        "off": "Nessuno"
+      }
+    }
+  },
+  "entity": {
+    "conversation": { "agent": { "name": "Agente" } },
+    "stt": { "speech_to_text": { "name": "Riconoscimento del parlato" } },
+    "sensor": { "last_speaker": { "name": "Ultimo parlante" } }
+  },
+  "services": {
+    "start_enrollment": {
+      "name": "Avvia la registrazione di una voce",
+      "description": "Registra la voce di una persona da ciò che dirà a un satellite.",
+      "fields": {
+        "person": { "name": "Persona", "description": "Di chi è la voce." },
+        "satellite": { "name": "Satellite", "description": "Dove parlerà." }
+      }
+    },
+    "delete_profile": {
+      "name": "Cancella una voce",
+      "description": "Cancella la voce registrata di una persona.",
+      "fields": {
+        "person": { "name": "Persona", "description": "Di chi cancellare la voce." }
+      }
+    },
+    "list_profiles": {
+      "name": "Elenca le voci registrate",
+      "description": "Restituisce chi ha una voce registrata."
+    }
+  },
+  "exceptions": {
+    "not_loaded": { "message": "Voice ID non è configurato" },
+    "unknown_person": { "message": "{entity_id} non è una persona" },
+    "unknown_satellite": { "message": "Il satellite non ha un dispositivo" }
+  },
+  "issues": {
+    "reenroll": {
+      "title": "Le voci vanno registrate di nuovo",
+      "description": "Il motore ora usa un altro modello di riconoscimento. {count} voci registrate con quello precedente vengono ignorate finché non vengono registrate di nuovo."
+    }
+  }
+}

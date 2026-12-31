@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.coverage
+.*_cache/
+*.env
+.env
+# Private context and data: never published
+*.local.md
+CLAUDE.md
+*.db
+*.db-*
+*.wav
+*.onnx

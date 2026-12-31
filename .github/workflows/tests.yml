@@ -1,0 +1,80 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, to catch an upstream release that breaks the integration
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - run: pip install -r requirements_test.txt
+      - run: scripts/install_ha_requirements.sh
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy custom_components/voice_id voice_id_engine/engine tests
+
+  tests:
+    name: tests (stable Home Assistant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - run: pip install -r requirements_test.txt
+      - run: scripts/install_ha_requirements.sh
+      - run: pytest --cov
+
+  minimum:
+    name: tests (minimum Home Assistant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements_test.txt
+            hacs.json
+      # Same requirements, with the Home Assistant version declared in hacs.json
+      - run: |
+          minimum=$(jq -r .homeassistant hacs.json)
+          sed "s/^\(pytest-homeassistant\[bluetooth\]\)==.*/\1==$minimum/" requirements_test.txt > "$RUNNER_TEMP/requirements.txt"
+          grep -qx "pytest-homeassistant\[bluetooth\]==$minimum" "$RUNNER_TEMP/requirements.txt"
+          pip install -r "$RUNNER_TEMP/requirements.txt"
+      - run: scripts/install_ha_requirements.sh
+      - run: pytest --cov
+
+  engine:
+    name: engine image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t voice-id-engine voice_id_engine
+      - run: tests/e2e/smoke_engine.sh voice-id-engine

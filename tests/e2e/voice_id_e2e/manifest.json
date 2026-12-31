@@ -1,0 +1,11 @@
+{
+  "domain": "voice_id_e2e",
+  "name": "Voice ID end to end test",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["assist_pipeline", "assist_satellite", "conversation", "llm", "person", "stt"],
+  "documentation": "https://github.com/Matzaptor/ha-voice-id",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.0.0"
+}

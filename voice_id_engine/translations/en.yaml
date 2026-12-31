@@ -1,0 +1,6 @@
+configuration:
+  api_key:
+    name: API key
+    description: At least 16 characters. Enter the same key in the Voice ID integration.
+network:
+  8600/tcp: Engine API

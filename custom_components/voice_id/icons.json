@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": { "last_speaker": { "default": "mdi:account-voice" } }
+  },
+  "services": {
+    "start_enrollment": { "service": "mdi:microphone-plus" },
+    "delete_profile": { "service": "mdi:account-voice-off" },
+    "list_profiles": { "service": "mdi:account-voice" }
+  }
+}

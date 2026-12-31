@@ -1,0 +1,23 @@
+name: Voice ID engine
+version: "0.1.0"
+slug: voice_id_engine
+description: Speaker embeddings for the Voice ID integration. Keeps no audio and no profiles.
+url: https://github.com/Matzaptor/ha-voice-id
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+stage: experimental
+# Home Assistant reaches the add-on on its internal network; publish the port only
+# to use the engine from another machine.
+ports:
+  8600/tcp: null
+ports_description:
+  8600/tcp: Engine API
+watchdog: http://[HOST]:[PORT:8600]/health
+options:
+  api_key: ""
+schema:
+  api_key: password

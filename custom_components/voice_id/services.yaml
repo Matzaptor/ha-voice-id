@@ -1,0 +1,20 @@
+start_enrollment:
+  fields:
+    person:
+      required: true
+      selector:
+        entity:
+          domain: person
+    satellite:
+      required: true
+      selector:
+        entity:
+          domain: assist_satellite
+delete_profile:
+  fields:
+    person:
+      required: true
+      selector:
+        entity:
+          domain: person
+list_profiles:
