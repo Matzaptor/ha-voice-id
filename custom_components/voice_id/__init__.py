@@ -22,6 +22,7 @@ from .engine import EngineAuthError, EngineClient, EngineError
 from .enrollment import EnrollmentManager
 from .persons import async_person_exists
 from .profiles import ProfileStore
+from .recognizer import async_pause
 from .services import async_setup_services
 from .voice import current_utterance
 
@@ -83,6 +84,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: VoiceIdConfigEntry) -> b
             entry.async_start_reauth(hass)
             return
         except EngineError as err:
+            async_pause(hass, entry)
             _LOGGER.warning("Voices are not recognised for now: %s", err)
             return
         outdated = [

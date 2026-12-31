@@ -1,5 +1,6 @@
 """Runtime data of the config entry."""
 
+import asyncio
 from dataclasses import dataclass
 
 from homeassistant.config_entries import ConfigEntry
@@ -18,6 +19,9 @@ class VoiceIdData:
     client: EngineClient
     profiles: ProfileStore
     enrollment: EnrollmentManager
+    # Set while the engine does not answer: commands then do not wait for it.
+    engine_down: bool = False
+    probe: asyncio.Task[None] | None = None
 
 
 type VoiceIdConfigEntry = ConfigEntry[VoiceIdData]

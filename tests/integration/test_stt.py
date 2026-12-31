@@ -6,7 +6,9 @@ from typing import Any
 
 import pytest
 
-from custom_components.voice_id.recognizer import async_recognise
+from custom_components.voice_id import recognizer
+from custom_components.voice_id.engine import EngineError, EngineUnavailableError
+from custom_components.voice_id.recognizer import async_pause, async_recognise
 from custom_components.voice_id.voice import current_utterance
 from homeassistant.components import stt
 
@@ -80,7 +82,7 @@ async def test_all_the_audio_reaches_the_engine_and_long_audio_is_cut(
 
     assert result.text == "turn on the light"
     assert home.stt.heard == [len(data)]
-    assert current_utterance().voiced == pytest.approx(30, abs=0.1)
+    assert current_utterance().voiced == pytest.approx(15, abs=0.1)
     assert current_utterance().person_id == "alice"
 
 
@@ -167,3 +169,79 @@ async def test_settings_of_the_wrapped_engine_for_one_request(home: Home) -> Non
     home.stt.async_get_audio_processing = lambda metadata: settings
 
     assert wrapper(home).async_get_audio_processing(METADATA) is settings
+
+
+async def test_a_silent_engine_is_not_waited_for_again(
+    home: Home, caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    await home.person("Alice", 1)
+    monkeypatch.setattr(recognizer, "ENGINE_PROBE_INTERVAL", 0.01)
+    data = home.entry.runtime_data
+    client = data.client
+    embed, info = client.embed, client.info
+    asked: list[int] = []
+    checks: list[float] = []
+
+    async def _gone(pcm: bytes, time_limit: float):
+        asked.append(len(pcm))
+        raise EngineUnavailableError("gone")
+
+    async def _info(time_limit: float = 10):
+        checks.append(time_limit)
+        if len(checks) < 3:
+            raise EngineUnavailableError("still gone")
+        return await info(time_limit)
+
+    client.embed, client.info = _gone, _info
+    for _ in range(3):
+        utterance = await async_recognise(home.hass, home.entry, tone(1))
+        assert utterance.person_id is None
+    # One command found out, the others did not wait.
+    assert len(asked) == 1
+    assert data.engine_down
+    assert "paused" in caplog.text
+
+    # The engine is back: it is noticed without any command being spoken.
+    client.embed = embed
+    assert data.probe is not None
+    await data.probe
+    assert len(checks) == 3
+    assert not data.engine_down
+    utterance = await async_recognise(home.hass, home.entry, tone(1))
+    assert utterance.person_id == "alice"
+
+
+async def test_a_refused_request_does_not_pause_recognition(
+    home: Home, caplog: pytest.LogCaptureFixture
+) -> None:
+    async def _refused(pcm: bytes, time_limit: float):
+        raise EngineError("The engine answered HTTP 400")
+
+    home.entry.runtime_data.client.embed = _refused
+
+    await async_recognise(home.hass, home.entry, tone(1))
+
+    assert not home.entry.runtime_data.engine_down
+    assert "HTTP 400" in caplog.text
+
+
+async def test_commands_failing_together_start_one_check(home: Home) -> None:
+    client = home.entry.runtime_data.client
+
+    async def _gone(pcm: bytes, time_limit: float):
+        await asyncio.sleep(0)
+        raise EngineUnavailableError("gone")
+
+    client.embed = _gone
+    before = home.entry.runtime_data.probe
+
+    await asyncio.gather(
+        async_recognise(home.hass, home.entry, tone(1)),
+        async_recognise(home.hass, home.entry, tone(1)),
+    )
+
+    probe = home.entry.runtime_data.probe
+    assert before is None
+    assert probe is not None
+    async_pause(home.hass, home.entry)
+    assert home.entry.runtime_data.probe is probe

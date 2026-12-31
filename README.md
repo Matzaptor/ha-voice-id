@@ -49,7 +49,7 @@ Pick one:
 
   ```bash
   docker run -d --restart unless-stopped -p 8600:8600 \
-    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" ghcr.io/matzaptor/voice-id-engine:0.1.0
+    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" ghcr.io/matzaptor/voice-id-engine:0.1.1
   ```
 
   Note the key: the integration asks for it (`docker inspect` shows it again).

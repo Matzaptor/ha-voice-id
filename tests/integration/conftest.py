@@ -201,4 +201,6 @@ async def setup_voice_id(home: Home, url: str, **kwargs: Any) -> MockConfigEntry
 async def home(base_home: Home, engine_url: str) -> Home:
     """Home Assistant with Voice ID installed."""
     await setup_voice_id(base_home, engine_url)
+    # The startup check of the engine must be over before a test freezes time.
+    await base_home.hass.async_block_till_done(wait_background_tasks=True)
     return base_home

@@ -26,7 +26,9 @@ async def test_loads_and_passes_speech_when_the_engine_is_down(
 
     assert not reply.errors
     assert reply.speech == "answer 1"
-    assert "Speaker not recognised" in caplog.text
+    assert "Voices are not recognised for now" in caplog.text
+    # Known to be down since the start: no command waits for it.
+    assert base_home.entry.runtime_data.engine_down
 
 
 async def test_removed_person_loses_their_voice(home: Home) -> None:

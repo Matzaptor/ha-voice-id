@@ -27,6 +27,8 @@ DEFAULT_ENROLL_SECONDS: Final = 8.0
 
 # How long recognition may delay a command after the transcript is ready.
 ENGINE_TIMEOUT: Final = 3.0
+# How often a silent engine is asked whether it is back.
+ENGINE_PROBE_INTERVAL: Final = 10.0
 
 SIGNAL_UTTERANCE: Final = f"{DOMAIN}_utterance"
 

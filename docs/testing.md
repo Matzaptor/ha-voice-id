@@ -1,6 +1,6 @@
 # What is tested
 
-State of release 0.1.0.
+State of release 0.1.1.
 
 ## Home Assistant versions
 
@@ -39,13 +39,26 @@ real engine, recorded speech and a scripted agent: a speaker saves a private mem
 again; another speaker and an unknown voice neither find it nor see it in their prompt, and an
 unknown voice cannot write.
 
+## On a Home Assistant Green
+
+Release 0.1.0 on Home Assistant 2026.12.4 (aarch64): add-on installed from the repository through
+the Supervisor, integration installed from the Marketplace, and recorded Italian speech
+(VoxForge) sent to a real Assist pipeline with Google Cloud speech to text and the Anthropic
+agent. The audio did not come from a satellite's microphone.
+
+- The engine needs 0.2 s for 1 s of speech, 0.34 s for 2.5 s and 0.7 s for 5 s. With the whole
+  pipeline, the transcript arrived about 0.1 s later than without Voice ID (median of four).
+- Three people registered in turn with three commands each, then spoke sentences from another
+  recording session. Two were recognised in all four (scores 0.76 to 0.92). The third was not
+  recognised in any (0.31 to 0.36, under the 0.50 threshold). Nobody was ever named as somebody
+  else (highest score 0.38).
+- With the engine stopped, commands still worked, but the transcript took 3.3 s instead of 0.9 s.
+  Fixed in 0.1.1.
+
 ## Not tested
 
 - A real satellite and its microphone, in a real room: accuracy figures come from
   [recordings](benchmark.md).
-- A real speech to text engine.
-- Latency on Home Assistant hardware such as the Green.
-- The add-on installed through the Supervisor.
 - The engine on amd64 by hand (CI builds it and runs the smoke test) and on a cloud service.
 - Voice from the companion app.
 - Agents other than Anthropic.

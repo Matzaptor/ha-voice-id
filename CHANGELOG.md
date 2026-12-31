@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1]
+
+### Fixed
+
+- With the engine stopped or unreachable every voice command waited a few seconds for it. After
+  a failure commands no longer wait: the engine is checked every 10 seconds on the side and
+  recognition resumes when it answers.
+- Only the first 15 seconds of a command are analysed, so that long ones do not time out.
+
 ## [0.1.0]
 
 First test release.

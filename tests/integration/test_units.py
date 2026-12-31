@@ -5,7 +5,12 @@ import asyncio
 import aiohttp
 import pytest
 
-from custom_components.voice_id.engine import EngineAuthError, EngineClient, EngineError
+from custom_components.voice_id.engine import (
+    EngineAuthError,
+    EngineClient,
+    EngineError,
+    EngineUnavailableError,
+)
 from custom_components.voice_id.enrollment import SESSION_TIMEOUT
 from custom_components.voice_id.matching import best_match, centroid, normalise
 from custom_components.voice_id.persons import Person, async_persons, clean_name
@@ -44,13 +49,13 @@ def test_names_are_made_safe_for_a_prompt() -> None:
     ("kwargs", "error"),
     [
         ({"status": 401}, EngineAuthError),
-        ({"status": 500}, EngineError),
+        ({"status": 500}, EngineUnavailableError),
         ({"status": 302}, EngineError),
         ({"text": "not json"}, EngineError),
         ({"json": [1]}, EngineError),
         ({"json": {"nope": 1}}, EngineError),
-        ({"exc": aiohttp.ClientError()}, EngineError),
-        ({"exc": TimeoutError()}, EngineError),
+        ({"exc": aiohttp.ClientError()}, EngineUnavailableError),
+        ({"exc": TimeoutError()}, EngineUnavailableError),
     ],
 )
 async def test_engine_client_errors(

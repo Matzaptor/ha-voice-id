@@ -15,7 +15,8 @@ from .recognizer import async_recognise
 from .voice import VOICE, Utterance, async_open_slot
 
 # Commands are short; longer recordings are cut before being sent to the engine.
-MAX_AUDIO_BYTES = 16000 * 2 * 30
+# Plenty to know a voice, and short enough to be embedded well within the timeout.
+MAX_AUDIO_BYTES = 16000 * 2 * 15
 
 
 async def async_setup_entry(

@@ -11,6 +11,10 @@ class EngineError(Exception):
     """The engine cannot be used."""
 
 
+class EngineUnavailableError(EngineError):
+    """The engine does not answer: do not make a voice command wait for it."""
+
+
 class EngineAuthError(EngineError):
     """The engine refused the API key."""
 
@@ -59,11 +63,19 @@ class EngineClient:
             ) as response:
                 if response.status in (401, 403):
                     raise EngineAuthError("The engine refused the API key")
+                if response.status >= 500:
+                    raise EngineUnavailableError(
+                        f"The engine answered HTTP {response.status}"
+                    )
                 if response.status != 200:
                     raise EngineError(f"The engine answered HTTP {response.status}")
                 payload = await response.json(content_type=None)
-        except (aiohttp.ClientError, TimeoutError, ValueError) as err:
-            raise EngineError(f"Cannot use the engine: {type(err).__name__}") from err
+        except (aiohttp.ClientError, TimeoutError) as err:
+            raise EngineUnavailableError(
+                f"Cannot reach the engine: {type(err).__name__}"
+            ) from err
+        except ValueError as err:
+            raise EngineError("The engine sent an unexpected answer") from err
         if not isinstance(payload, dict):
             raise EngineError("The engine sent an unexpected answer")
         return payload

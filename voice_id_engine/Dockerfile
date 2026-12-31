@@ -1,7 +1,7 @@
 # The same image runs as a Home Assistant add-on and as a plain container.
 FROM python:3.14-slim
 
-ARG BUILD_VERSION=0.1.0
+ARG BUILD_VERSION=0.1.1
 
 # Speaker embedding model, see docs/model.md. The checksum is verified at build time.
 ARG MODEL_NAME=3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx
