@@ -55,6 +55,15 @@ agent. The audio did not come from a satellite's microphone.
 - With the engine stopped, commands still worked, but the transcript took 3.3 s instead of 0.9 s.
   Fixed in 0.1.1.
 
+Release 0.1.1, updated in place (add-on through the Supervisor, integration from the
+Marketplace):
+
+- With the engine stopped, only the first command waited (3.3 s); the following ones took 0.9 s.
+  Recognition resumed by itself after the engine was started again.
+- Registration and recognition of one speaker gave the same scores as 0.1.0.
+- The voice assistant of the house was then moved to the two Voice ID entities and its speech to
+  text checked again.
+
 ## Not tested
 
 - A real satellite and its microphone, in a real room: accuracy figures come from

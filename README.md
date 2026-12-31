@@ -108,7 +108,8 @@ Administrator actions: `voice_id.start_enrollment`, `voice_id.delete_profile`,
 | Speech needed to register | 8 s | Across at least three sentences |
 
 The disabled diagnostic sensor **Last speaker** shows each result and its score, to tune the
-threshold with your own microphone.
+threshold with your own microphone. While the
+engine does not answer it keeps the previous result.
 
 ## Privacy
 
