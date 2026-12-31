@@ -64,6 +64,11 @@ Marketplace):
 - The voice assistant of the house was then moved to the two Voice ID entities and its speech to
   text checked again.
 
+Release 0.1.2: a registration was run through the house's assistant and agent with synthetic
+speech (Google Cloud text to speech). The agent asked a new question after each sentence, the
+reply asked the satellite to keep listening until the voice was saved, then confirmed and
+stopped. A physical satellite was not part of the test.
+
 ## Not tested
 
 - A real satellite and its microphone, in a real room: accuracy figures come from
