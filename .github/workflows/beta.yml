@@ -1,6 +1,6 @@
 name: Beta
 
-# Runs the tests on the newest Home Assistant, betas included. It is not part of
+# Also run by hand. Runs the tests on the newest Home Assistant, betas included. It is not part of
 # the pull request checks: a broken beta must not block a merge or a release.
 on:
   # Monday falls inside the beta week before each monthly release

@@ -1,6 +1,6 @@
 name: Release
 
-# The files are attached while the release is still a draft: a published release
+# Run by hand. The files are attached while the release is still a draft: a published release
 # is immutable. The engine image is pushed with the same version.
 on:
   workflow_dispatch:
