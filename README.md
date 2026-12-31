@@ -48,9 +48,8 @@ Pick one:
 - **Docker, on any machine:**
 
   ```bash
-  docker build -t voice-id-engine voice_id_engine
   docker run -d --restart unless-stopped -p 8600:8600 \
-    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" voice-id-engine
+    -e VOICE_ID_API_KEY="$(openssl rand -hex 24)" ghcr.io/matzaptor/voice-id-engine:0.1.0
   ```
 
   Note the key: the integration asks for it (`docker inspect` shows it again).
