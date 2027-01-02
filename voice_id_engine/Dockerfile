@@ -1,5 +1,5 @@
 # The same image runs as a Home Assistant add-on and as a plain container.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 ARG BUILD_VERSION=0.1.2
 
